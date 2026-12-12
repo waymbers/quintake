@@ -25,7 +25,7 @@ Use a server-side deployment for real data. The browser may collect and display 
 
 A production topology should separate:
 
-1. a public web surface with no client data in URLs, analytics payloads, or browser logs;
+1. a QuIntake-hosted organization portal, self-hosted portal, existing-portal integration, or staff-assisted intake surface with no client data in URLs, analytics payloads, or browser logs;
 2. an authenticated intake service;
 3. encrypted object storage for documents;
 4. a structured database for the minimum metadata needed to operate;
