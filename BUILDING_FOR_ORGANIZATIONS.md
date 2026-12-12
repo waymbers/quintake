@@ -71,7 +71,7 @@ Use a written data-flow diagram. Draw every place information travels, including
 
 Never use the demo’s browser storage, sample download, public URLs, or client-side JavaScript as the production storage design.
 
-## Step 3 — Build the applicant experience
+## Step 3 — Choose how applicants enter\n\nThe organization does not need to build a separate public website. Choose one of these delivery models:\n\n- QuIntake hosts a branded portal configured for the organization.\n- The organization self-hosts the QuIntake server and portal.\n- The organization keeps its existing portal and connects it through an API or embedded intake component.\n- Staff use the same intake workflow with an applicant by phone, in person, or with an interpreter.\n\nAll four models use the same consent, queue, audit, and privacy controls. A hosted portal should be tenant-isolated and configurable by organization administrators; it must not expose one organization’s branding, policies, staff, or applicants to another.\n\n## Step 4 — Configure the applicant intake experience
 
 Create an accessible, mobile-friendly website with:
 
@@ -90,7 +90,7 @@ Do not ask people to diagnose their legal problem. Let them describe what happen
 
 The page must not put names, case details, tokens, or documents in URLs, analytics events, browser history, or third-party tracking tools.
 
-## Step 4 — Build the staff workspace
+## Step 5 — Build the staff workspace
 
 Give staff a queue with:
 
@@ -118,7 +118,7 @@ The system must make staff confirm, rather than assume:
 
 A status called “received” must never look like “accepted.”
 
-## Step 5 — Build the server and database
+## Step 6 — Build the server and database
 
 Use a server-side API. Validate every request on the server even when the browser has already validated it.
 
@@ -138,7 +138,7 @@ At minimum, create records for:
 
 For every record, store its schema/profile version. Keep original source values. Record who changed a value, the reason, and the time. Use database constraints and transactions so a referral cannot claim success when the audit receipt was not written.
 
-## Step 6 — Protect access
+## Step 7 — Protect access
 
 Create separate roles for applicants, intake workers, reviewers, supervisors, administrators, auditors, and integrations.
 
@@ -155,7 +155,7 @@ Require:
 
 Test with two fake organizations and two fake matters. Prove that each account can see only what it should. Treat a failed authorization test as a release blocker.
 
-## Step 7 — Encrypt and handle documents safely
+## Step 8 — Encrypt and handle documents safely
 
 Encrypt data in transit and at rest. Keep keys in a key-management service, not in the database or repository. Define rotation, recovery, and revocation.
 
@@ -174,7 +174,7 @@ For uploads:
 
 Do not execute uploaded files, macros, active content, or embedded links.
 
-## Step 8 — Implement consent and referral
+## Step 9 — Implement consent and referral
 
 Before submission, show:
 
@@ -195,7 +195,7 @@ A referral should move through explicit states such as:
 
 The organization can add states, but it must define them in plain language and machine-readable form.
 
-## Step 9 — Connect existing systems carefully
+## Step 10 — Connect existing systems carefully
 
 Start with one controlled integration. Use an allowlist, scoped credentials, timeouts, retries, idempotency keys, and a manual fallback.
 
@@ -203,7 +203,7 @@ Do not copy all QuIntake information into every connected system. Send only what
 
 If the receiving system is unavailable, keep the request visible to staff. Never mark a referral complete just because a network call returned.
 
-## Step 10 — Operate it like a service
+## Step 11 — Operate it like a service
 
 Assign an on-call owner. Create alerts for:
 
@@ -221,7 +221,7 @@ Create human playbooks for urgent safety concerns, outages, misdirected referral
 
 Run a tabletop incident exercise before launch. Keep a human or paper/phone fallback for people who cannot use the website.
 
-## Step 11 — Test with fake people first
+## Step 12 — Test with fake people first
 
 Use synthetic data only until the release gates pass. Test:
 
@@ -242,7 +242,7 @@ Use synthetic data only until the release gates pass. Test:
 
 Have an independent reviewer try to obtain a matter they should not see and try to export a revoked packet. Both attempts must fail.
 
-## Step 12 — Launch in stages
+## Step 13 — Launch in stages
 
 Use this order:
 
