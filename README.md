@@ -22,7 +22,7 @@ The pageview badge above is a remote image referenced only by this README. No co
 
 A complete implementation has:
 
-- an accessible applicant website;
+- an applicant intake experience delivered through a QuIntake-hosted organization portal, an embeddable flow, an existing organization portal, or staff-assisted intake;
 - a secure staff review workspace;
 - a server-side API and database;
 - private encrypted document storage;
@@ -34,11 +34,11 @@ A complete implementation has:
 
 The repository defines the required behaviors and operating controls. An organization chooses its hosting provider, identity provider, database, vendors, policies, and jurisdiction-specific requirements after review.
 
-## Build the working service
+## How organizations receive applicants\n\nAn organization does not need to build a separate public website. QuIntake can be delivered in the form that fits the organization:\n\n- **Hosted organization portal:** QuIntake operates the service; each organization gets a branded, policy-configured portal and secure staff workspace.\n- **Self-hosted server:** an organization runs the QuIntake server in its own approved environment.\n- **Existing portal integration:** the organization keeps its current web portal and connects to QuIntake through an API, embedded intake component, or secure handoff.\n- **Assisted intake:** trained staff enter information with an applicant by phone, in person, or through an accessibility-supported workflow.\n\nThe queue, consent record, analytics, and audit controls are the same regardless of how the applicant enters. Organization configuration changes branding, service area, language/access options, routing rules, staff roles, retention, and integrations—not the safety boundaries.\n\n## Build the working service
 
 Start with [BUILDING_FOR_ORGANIZATIONS.md](BUILDING_FOR_ORGANIZATIONS.md). It walks a non-specialist team through:
 
-1. deciding how the organization works;
+1. choosing hosted, self-hosted, integrated, or assisted intake;\n2. deciding how the organization works;
 2. choosing a secure deployment;
 3. building the applicant experience;
 4. building the staff workspace;
