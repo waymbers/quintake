@@ -11,7 +11,7 @@ QuIntake is intended to help legal-aid organizations, clinics, referral networks
 This repository is the implementable protocol and production architecture. It is not only a demo:
 
 - [BUILDING_FOR_ORGANIZATIONS.md](BUILDING_FOR_ORGANIZATIONS.md) explains, in plain language, how an organization builds the complete service.
-- [PRODUCTION_IMPLEMENTATION.md](PRODUCTION_IMPLEMENTATION.md) contains the security, privacy, accessibility, operations, and launch controls required for real client data.
+- [PRODUCTION_IMPLEMENTATION.md](PRODUCTION_IMPLEMENTATION.md) contains the security, privacy, accessibility, operations, and launch controls required for real client data.\n- [REALTIME_QUEUE.md](REALTIME_QUEUE.md) defines the no-refresh receiver queue and delivery contract.
 - [demo/](demo/) is the only demo. It is a teaching artifact and must never receive real client data.
 
 > **Important:** The demo is not a law firm, legal-aid provider, lawyer, legal advice service, eligibility determination, emergency service, or filing system. Do not enter real client information into `demo/`. A production deployment requires the organization’s own approved policies, contracts, security controls, testing, staff, and human escalation paths.
@@ -86,7 +86,7 @@ A referral is not acceptance. “Received” is not “represented.” An automa
 | Path | Purpose |
 | --- | --- |
 | `BUILDING_FOR_ORGANIZATIONS.md` | Plain-language build path from empty environment to launch |
-| `PRODUCTION_IMPLEMENTATION.md` | Production controls and release checklist |
+| `PRODUCTION_IMPLEMENTATION.md` | Production controls and release checklist |\n| `REALTIME_QUEUE.md` | Authenticated live queue and event contract |
 | `demo/` | The only demo; fictional data only |
 | `CHARTER.md` | Project scope and normative direction |
 | `LICENSING.md` | Licensing plan and publication caveats |
