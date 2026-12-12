@@ -241,3 +241,22 @@ Before accepting real client data, obtain written sign-off for:
 - [ ] rollback plan and release owner.
 
 Only after these gates pass should the organization enable production intake. Start with a bounded pilot, monitor false accepts and false blocks, collect feedback from applicants and staff, and publish the exact QuIntake version/profile supported.
+
+
+## 14. Realtime queue and privacy-safe administrator analytics
+
+The receiver queue is an operational requirement, not a convenience. Use an authenticated SSE or WebSocket stream so authorized staff see new submissions and status changes without refreshing. Define connection state, reconnect behavior, cursor recovery, deduplication, authorization, and transactional event delivery. See [REALTIME_QUEUE.md](REALTIME_QUEUE.md).
+
+Provide a separate administrator metrics service. It should query a reporting model or privacy-safe aggregate tables rather than the applicant table. Recommended measures include submission volume, queue age buckets, status counts, delivery failures, time-to-acknowledge buckets, language/access demand, and broad service-area counts.
+
+The reporting layer must:
+
+- exclude names, contact details, narratives, documents, matter IDs, exact addresses, exact timestamps, and free-text fields;
+- apply a minimum-group threshold before data reaches the dashboard or export;
+- suppress or combine rare categories and short time windows;
+- show the reporting period, filters, suppression rule, and “contains no applicant-level records” on screen and in every export;
+- support print and JSON/CSV export without granting access to underlying matters;
+- log report generation and administrator access without copying the report’s sensitive source data into logs;
+- be tested against small populations and combinations that could re-identify a person.
+
+A printable or exported report is not safe merely because it has no name column. Test combinations of date, location, language, service area, urgency, and status before releasing it.
