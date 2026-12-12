@@ -11,7 +11,8 @@ QuIntake is intended to help legal-aid organizations, clinics, referral networks
 This repository is the implementable protocol and production architecture. It is not only a demo:
 
 - [BUILDING_FOR_ORGANIZATIONS.md](BUILDING_FOR_ORGANIZATIONS.md) explains, in plain language, how an organization builds the complete service.
-- [PRODUCTION_IMPLEMENTATION.md](PRODUCTION_IMPLEMENTATION.md) contains the security, privacy, accessibility, operations, and launch controls required for real client data.\n- [REALTIME_QUEUE.md](REALTIME_QUEUE.md) defines the no-refresh receiver queue and delivery contract.
+- [PRODUCTION_IMPLEMENTATION.md](PRODUCTION_IMPLEMENTATION.md) contains the security, privacy, accessibility, operations, and launch controls required for real client data.
+- [REALTIME_QUEUE.md](REALTIME_QUEUE.md) defines the no-refresh receiver queue and delivery contract.
 - [demo/](demo/) is the only demo. It is a teaching artifact and must never receive real client data.
 
 > **Important:** The demo is not a law firm, legal-aid provider, lawyer, legal advice service, eligibility determination, emergency service, or filing system. Do not enter real client information into `demo/`. A production deployment requires the organization’s own approved policies, contracts, security controls, testing, staff, and human escalation paths.
@@ -34,11 +35,23 @@ A complete implementation has:
 
 The repository defines the required behaviors and operating controls. An organization chooses its hosting provider, identity provider, database, vendors, policies, and jurisdiction-specific requirements after review.
 
-## How organizations receive applicants\n\nAn organization does not need to build a separate public website. QuIntake can be delivered in the form that fits the organization:\n\n- **Hosted organization portal:** QuIntake operates the service; each organization gets a branded, policy-configured portal and secure staff workspace.\n- **Self-hosted server:** an organization runs the QuIntake server in its own approved environment.\n- **Existing portal integration:** the organization keeps its current web portal and connects to QuIntake through an API, embedded intake component, or secure handoff.\n- **Assisted intake:** trained staff enter information with an applicant by phone, in person, or through an accessibility-supported workflow.\n\nThe queue, consent record, analytics, and audit controls are the same regardless of how the applicant enters. Organization configuration changes branding, service area, language/access options, routing rules, staff roles, retention, and integrations—not the safety boundaries.\n\n## Build the working service
+## How organizations receive applicants
+
+An organization does not need to build a separate public website. QuIntake can be delivered in the form that fits the organization:
+
+- **Hosted organization portal:** QuIntake operates the service; each organization gets a branded, policy-configured portal and secure staff workspace.
+- **Self-hosted server:** an organization runs the QuIntake server in its own approved environment.
+- **Existing portal integration:** the organization keeps its current web portal and connects to QuIntake through an API, embedded intake component, or secure handoff.
+- **Assisted intake:** trained staff enter information with an applicant by phone, in person, or through an accessibility-supported workflow.
+
+The queue, consent record, analytics, and audit controls are the same regardless of how the applicant enters. Organization configuration changes branding, service area, language/access options, routing rules, staff roles, retention, and integrations—not the safety boundaries.
+
+## Build the working service
 
 Start with [BUILDING_FOR_ORGANIZATIONS.md](BUILDING_FOR_ORGANIZATIONS.md). It walks a non-specialist team through:
 
-1. choosing hosted, self-hosted, integrated, or assisted intake;\n2. deciding how the organization works;
+1. choosing hosted, self-hosted, integrated, or assisted intake;
+2. deciding how the organization works;
 2. choosing a secure deployment;
 3. building the applicant experience;
 4. building the staff workspace;
@@ -86,7 +99,8 @@ A referral is not acceptance. “Received” is not “represented.” An automa
 | Path | Purpose |
 | --- | --- |
 | `BUILDING_FOR_ORGANIZATIONS.md` | Plain-language build path from empty environment to launch |
-| `PRODUCTION_IMPLEMENTATION.md` | Production controls and release checklist |\n| `REALTIME_QUEUE.md` | Authenticated live queue and event contract |
+| `PRODUCTION_IMPLEMENTATION.md` | Production controls and release checklist |
+| `REALTIME_QUEUE.md` | Authenticated live queue and event contract |
 | `demo/` | The only demo; fictional data only |
 | `CHARTER.md` | Project scope and normative direction |
 | `LICENSING.md` | Licensing plan and publication caveats |
