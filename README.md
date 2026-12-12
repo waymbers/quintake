@@ -24,7 +24,8 @@ The pageview badge above is a remote image referenced only by this README. No co
 A complete implementation has:
 
 - an applicant intake experience delivered through a QuIntake-hosted organization portal, an embeddable flow, an existing organization portal, or staff-assisted intake;
-- a secure staff review workspace;
+- a secure staff review workspace with a realtime incoming queue;
+- an administrator metrics view with de-identified, printable/exportable aggregates;
 - a server-side API and database;
 - private encrypted document storage;
 - identity, MFA, role-based access, and tenant isolation;
