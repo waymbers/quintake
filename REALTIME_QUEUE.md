@@ -162,3 +162,21 @@ The feature is ready for a pilot only when these pass with synthetic data:
 - Revocation updates the queue and prevents unauthorized access to the packet.
 - No full narrative, document, token, or secret appears in the queue event.
 - Audit logs contain the subscription, view, claim, and status-change actions.
+
+
+## Administrator metrics without PII
+
+Do not calculate administrator metrics by sending the queue’s applicant-level records to the browser. Build a reporting projection or aggregate query on the server.
+
+Safe examples:
+
+- total submissions during a reporting period;
+- counts by queue status;
+- broad time-to-acknowledge buckets;
+- delivery failure count;
+- broad language/access demand with small groups suppressed;
+- broad service-area counts with small groups suppressed.
+
+Unsafe default exports include names, contact details, narratives, matter IDs, document names, exact locations, exact timestamps, rare categories, or staff activity that exposes a person’s situation. Use a minimum-group threshold, suppress small groups, and show the suppression count. Every export and print view must state its period, filters, generated time, organization, and that it contains no applicant-level information.
+
+The dashboard should be a separate administrator permission. Seeing service health does not grant permission to open an applicant’s intake.
