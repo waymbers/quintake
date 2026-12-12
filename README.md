@@ -1,10 +1,16 @@
 # QuIntake
 
-**A runnable reference demo for interoperable legal intake and applicant-controlled information exchange.**
+**A runnable reference demo and implementation architecture for interoperable legal intake and applicant-controlled information exchange.**
 
-QuIntake lets a person describe a legal need once, decide what to share, and carry a reviewable intake packet to the next legal-aid or legal-services organization. This repository contains the protocol charter plus a zero-dependency browser demo that makes the intended exchange concrete.
+<p align="left">
+  <img src="https://visitor-badge.laobi.icu/badge?page_id=waymbers.quintake.readme&left_text=README%20pageviews&left_color=0d6b64&right_color=172326" alt="README pageviews" loading="lazy">
+</p>
 
-> **Important:** This is a protocol demonstration, not a law firm, legal-aid provider, lawyer, legal advice service, eligibility determination, emergency service, or filing system. Do not enter real client information. The demo uses fictional data and local browser storage only.
+QuIntake lets a person describe a legal need once, decide what to share, and carry a reviewable intake packet to the next legal-aid or legal-services organization. This repository contains the protocol charter, a zero-dependency browser demo, and the production implementation guidance needed to design a real deployment.
+
+> **Important:** The demo is not a law firm, legal-aid provider, lawyer, legal advice service, eligibility determination, emergency service, or filing system. Do not enter real client information into `demo/`. The production path is documented separately in [PRODUCTION_IMPLEMENTATION.md](PRODUCTION_IMPLEMENTATION.md).
+
+The pageview badge above is a remote image referenced only by this README. No counter code, image, script, or tracking package is stored in the repository; cloning or downloading the repo does not download a counter asset.
 
 ## Run the demo
 
@@ -38,6 +44,21 @@ On Windows PowerShell, the same commands work. If `python` is unavailable, try `
 
 The reset control clears the demo’s local browser state. The demo never calls an external service.
 
+## Production implementation
+
+For real client or applicant data, follow [PRODUCTION_IMPLEMENTATION.md](PRODUCTION_IMPLEMENTATION.md) before building an adapter or accepting production traffic. It covers:
+
+- server-side deployment and environment separation;
+- data minimization and provenance;
+- identity, MFA, authorization, and tenant isolation;
+- encryption, key management, replay protection, and secure documents;
+- consent, revocation, receipts, and referral boundaries;
+- receiving-organization policy profiles;
+- accessibility, language access, human escalation, and continuity;
+- logging, retention, deletion, legal holds, incident response, and release gates.
+
+The demo is not made production-safe by adding a database or API key. A production deployment needs the controls, contracts, testing, governance, and operational ownership described in the guide.
+
 ## What the demo proves
 
 - Applicant-controlled, granular disclosure instead of repeating the same story at every intake desk.
@@ -56,6 +77,7 @@ The demo is intentionally small:
 | `demo/index.html` | Accessible application shell and content |
 | `demo/styles.css` | Responsive visual design |
 | `demo/app.js` | Local state, triage presentation, consent, and packet export |
+| `PRODUCTION_IMPLEMENTATION.md` | Organization implementation and launch guide |
 | `CHARTER.md` | Project scope and normative direction |
 | `LICENSING.md` | Licensing plan and publication caveats |
 
@@ -66,10 +88,6 @@ Edit the files directly, then refresh the browser. There are no generated assets
 3. Confirm the packet preview removes that category.
 4. Create the packet and open the downloaded JSON.
 5. Reset, refresh, and confirm the sample state is cleared.
-
-## Privacy and security
-
-This demo stores only its fictional state in the browser’s `localStorage`. It is not suitable for production or real client data. A production implementation must establish threat models, encryption and key management, access controls, retention and deletion rules, consent receipts, revocation semantics, audit integrity, accessibility and localization testing, provider-specific policy profiles, and independent security review before handling sensitive information.
 
 ## Legal-aid pain points addressed
 
@@ -89,6 +107,7 @@ QuIntake is designed around the operational problems that make people repeat the
 
 The protocol and demo are pre-release. Compatibility claims must name the exact QuIntake version and implementation tested. The demo is intentionally not a production legal intake service.
 
+- [Production implementation guide](PRODUCTION_IMPLEMENTATION.md)
 - [Project charter](CHARTER.md)
 - [Open-source licensing direction](LICENSING.md)
 
