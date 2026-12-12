@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="QuIntake applicant-controlled legal intake reference demo">
+  <title>QuIntake — portable intake, controlled sharing</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">Q</span><span>QuIntake</span></div>
+    <span class="badge">REFERENCE DEMO · FICTIONAL DATA</span>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Applicant-controlled information exchange</p>
+        <h1>Tell your story once.<br><em>Choose what moves next.</em></h1>
+        <p class="lede">A transparent intake handoff for legal-aid and legal-services workflows—built to preserve context without pretending that a packet is a legal decision.</p>
+      </div>
+      <div class="hero-note">
+        <span class="status-dot"></span>
+        <strong>Local-only demo</strong>
+        <span>Nothing is transmitted.</span>
+      </div>
+    </section>
+
+    <section class="notice" aria-label="Demo notice">
+      <strong>Not legal advice.</strong> This fictional demo does not create an attorney-client relationship, determine eligibility, calculate deadlines, or promise representation. Never enter real client data.
+    </section>
+
+    <nav class="steps" aria-label="Demo steps">
+      <button class="step active" data-step="1"><span>01</span>Describe</button>
+      <button class="step" data-step="2"><span>02</span>Review signals</button>
+      <button class="step" data-step="3"><span>03</span>Choose sharing</button>
+      <button class="step" data-step="4"><span>04</span>Create handoff</button>
+    </nav>
+
+    <section class="workspace">
+      <div class="main-column">
+        <section class="panel step-panel" data-panel="1">
+          <div class="panel-head">
+            <div><p class="eyebrow">Step 01 · Your starting point</p><h2>What do you need help with?</h2></div>
+            <button class="secondary" id="loadExample">Load fictional example</button>
+          </div>
+          <p class="muted">Use plain language. The receiving organization still reviews the facts, documents, conflicts, jurisdiction, eligibility, and capacity independently.</p>
+          <label>What is happening?
+            <textarea id="summary" rows="5" placeholder="Example: My landlord gave me a notice and I am worried about losing my home."></textarea>
+          </label>
+          <div class="grid two">
+            <label>Area of need
+              <select id="area">
+                <option value="">Choose one</option>
+                <option>Housing</option><option>Family</option><option>Employment</option><option>Benefits</option><option>Consumer</option><option>Immigration</option><option>Criminal defense</option><option>Other / not sure</option>
+              </select>
+            </label>
+            <label>Where is this happening?
+              <input id="jurisdiction" placeholder="State, county, or country">
+            </label>
+          </div>
+          <div class="grid two">
+            <label>Preferred language
+              <select id="language"><option>English</option><option>Spanish</option><option>Arabic</option><option>ASL</option><option>Other / interpreter needed</option></select>
+            </label>
+            <label>Communication access
+              <select id="access"><option>Standard communication</option><option>Plain language</option><option>Large text</option><option>Captioning</option><option>Relay / accommodation needed</option></select>
+            </label>
+          </div>
+          <div class="actions"><span class="save-state" id="saveState">Draft saved locally</span><button class="primary next" data-next="2">Review signals <span>→</span></button></div>
+        </section>
+
+        <section class="panel step-panel hidden" data-panel="2">
+          <div class="panel-head"><div><p class="eyebrow">Step 02 · Human review cues</p><h2>Signals to carry forward</h2></div><span class="pill">Not a legal determination</span></div>
+          <p class="muted">These cues help a receiving organization decide what to review first. They do not score the applicant or predict an outcome.</p>
+          <div id="signals" class="signal-list"></div>
+          <div class="callout"><strong>What stays unresolved:</strong> conflicts, jurisdiction, eligibility, available representation, exact deadlines, and the legal merits require the recipient’s own review.</div>
+          <div class="actions"><button class="secondary back" data-back="1">← Back</button><button class="primary next" data-next="3">Choose sharing <span>→</span></button></div>
+        </section>
+
+        <section class="panel step-panel hidden" data-panel="3">
+          <div class="panel-head"><div><p class="eyebrow">Step 03 · Applicant control</p><h2>Choose what to share</h2></div><span class="pill teal">Review before sharing</span></div>
+          <p class="muted">The packet includes only the categories you select. Unselected information remains in this browser and is not part of the handoff.</p>
+          <div id="sharing" class="share-list"></div>
+          <div class="consent-box"><label class="check"><input type="checkbox" id="consent"><span><strong>I understand this is a fictional demo.</strong> I am authorizing this selected information to be packaged for <strong id="recipientLabel">a receiving legal-aid organization</strong> for the stated intake purpose. This does not mean the recipient accepted the referral or agreed to represent anyone.</span></label></div>
+          <div class="actions"><button class="secondary back" data-back="2">← Back</button><button class="primary next" data-next="4">Review handoff <span>→</span></button></div>
+        </section>
+
+        <section class="panel step-panel hidden" data-panel="4">
+          <div class="panel-head"><div><p class="eyebrow">Step 04 · Reproducible artifact</p><h2>Review and create packet</h2></div><span class="pill amber">Not submitted</span></div>
+          <div id="packetPreview" class="packet-preview"></div>
+          <div class="actions"><button class="secondary back" data-back="3">← Back</button><button class="primary" id="createPacket">Create referral packet <span>↓</span></button></div>
+          <div id="result" class="result hidden" role="status"></div>
+        </section>
+      </div>
+
+      <aside class="side-column">
+        <div class="side-card">
+          <p class="eyebrow">The handoff contract</p>
+          <h3>Portable ≠ automatic</h3>
+          <p>A packet can carry context and consent. It cannot carry a promise of eligibility, representation, or a legal conclusion.</p>
+          <div class="contract-row"><span>Recipient</span><strong>Named</strong></div>
+          <div class="contract-row"><span>Purpose</span><strong>Intake review</strong></div>
+          <div class="contract-row"><span>Consent</span><strong>Granular</strong></div>
+          <div class="contract-row"><span>Receipt</span><strong>Auditable</strong></div>
+        </div>
+        <div class="side-card pain-card"><p class="eyebrow">Designed around</p><h3>Legal-aid realities</h3><ul><li>Repeated storytelling</li><li>Urgent housing and safety issues</li><li>Language and access needs</li><li>Missing documents</li><li>Referral capacity limits</li><li>Privacy and trust</li></ul></div>
+        <button class="reset" id="reset">Reset fictional demo</button>
+      </aside>
+    </section>
+  </main>
+  <footer><span>QuIntake v0.1 demo</span><span>Applicant-controlled · local-only · fictional data</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
