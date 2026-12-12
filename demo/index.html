@@ -96,6 +96,13 @@
       </div>
 
       <aside class="side-column">
+        <div class="side-card queue-card">
+          <div class="queue-head"><div><p class="eyebrow">Receiver workspace</p><h3>Incoming queue</h3></div><span class="live-state"><i></i><span id="queueConnection">Live</span></span></div>
+          <p>New fictional submissions appear here without refreshing. Open this demo in two tabs to see the local realtime update.</p>
+          <div class="queue-count"><strong id="queueCount">0</strong><span>waiting for review</span></div>
+          <div id="queueList" class="queue-list" aria-live="polite"></div>
+          <button class="secondary queue-simulate" id="simulateIncoming">＋ Simulate incoming applicant</button>
+        </div>
         <div class="side-card">
           <p class="eyebrow">The handoff contract</p>
           <h3>Portable ≠ automatic</h3>
