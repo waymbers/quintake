@@ -277,3 +277,14 @@ Do not enable real client data until every item is signed:
 - [ ] exact QuIntake version/profile recorded.
 
 This is the point where a legal-aid organization can decide whether to activate production—not when the demo happens to work in a browser.
+
+
+## Realtime receiver queue and administrator metrics
+
+A working organization service must have a receiver queue that updates without a manual page refresh. Use the rules in [REALTIME_QUEUE.md](REALTIME_QUEUE.md). In simple terms, staff should see a new submission arrive, see its status, claim it, and see another staff member’s status change immediately. The server must authenticate the connection and send only the minimum routing information that staff are allowed to see.
+
+Administrators also need to understand whether the service is working without reading client records. Build a separate administrator report that uses aggregate counts only: total submissions, status counts, response times in broad buckets, delivery failures, language/access requests, and broad service-area counts. Do not export names, matter IDs, narratives, documents, exact timestamps, exact locations, or staff-level activity unless a separately approved report requires it.
+
+Use a minimum-group threshold. Suppress or combine any group smaller than the organization’s re-identification threshold, such as fewer than three records, and show that suppression occurred. Apply the threshold before export, printing, dashboards, and API responses. Treat small rural areas, rare languages, urgent categories, and short reporting periods as possible identifiers.
+
+Make reports printable and exportable as CSV or JSON, but put a visible header on every report: reporting period, organization, filter scope, generated time, “contains no applicant-level records,” and suppression rule. Log that a report was generated without logging its client data. Give administrators access to metrics, not automatic access to intake narratives.
