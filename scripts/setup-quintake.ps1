@@ -97,14 +97,15 @@ Detail "The application container is opt-in; the script will not pull an unappro
 Explain "Writing the human launch manifest."
 $manifest=[ordered]@{organization=$orgName;slug=$orgSlug;portalDomain=$portalDomain;securityContact=$adminEmail;generatedAt=(Get-Date).ToUniversalTime().ToString("o");components=@("organization portal or integration","staff workspace and realtime queue","privacy-safe administrator metrics","server API and database","private encrypted documents","identity MFA roles tenant isolation","consent and referral receipts","organization-owned policies","audit monitoring backups incident response","tested system integrations");launchGates=@("Complete BUILDING_FOR_ORGANIZATIONS.md","Complete PRODUCTION_IMPLEMENTATION.md and REALTIME_QUEUE.md","Review identity MFA and key management","Define retention deletion legal-hold and emergency rules","Test tenant isolation realtime recovery consent revocation documents analytics suppression backup and restore","Complete accessibility privacy security records and professional-responsibility review","Complete a synthetic-data pilot with written sign-off")}
 $manifest|ConvertTo-Json -Depth 6|Set-Content -LiteralPath(Join-Path $TargetDirectory "config\deployment-manifest.json") -Encoding UTF8
-@".env*
+@'
+.env*
 !.env.example
 secrets/
 logs/
 exports/
 backups/
 documents-quarantine/
-"@|Set-Content -LiteralPath(Join-Path $TargetDirectory ".gitignore") -Encoding UTF8
+'@ | Set-Content -LiteralPath (Join-Path $TargetDirectory ".gitignore") -Encoding UTF8
 
 Explain "Checking that secrets are protected."
 if((Get-Item $envPath).Length -lt 200){throw "Generated environment file is unexpectedly small."}
@@ -126,7 +127,8 @@ QuIntake deployment prepared for $orgName.
 8. Only then enable real applicant intake.
 
 Never commit .env.production.
-"@|Set-Content -LiteralPath(Join-Path $TargetDirectory "NEXT-STEPS.txt") -Encoding UTF8
+"@
+Set-Content -LiteralPath (Join-Path $TargetDirectory "NEXT-STEPS.txt") -Encoding UTF8
 Explain "Bootstrap complete."
 Detail "The script explained every action, generated secrets, created the infrastructure layout, and recorded human launch gates."
 Detail "It intentionally did not claim that infrastructure alone is a production legal-intake service."
