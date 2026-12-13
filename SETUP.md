@@ -58,6 +58,6 @@ To choose a target directory:
 
 ## Why the API is opt-in
 
-The repository does not silently pull an unknown application image or generate a fake production backend. Set `QUINTAKE_API_IMAGE` only to an application build that the organization has reviewed and that implements the full QuIntake contract.
+The repository does not silently pull an unknown application image or generate a fake production backend. Set `QUINTAKE_API_IMAGE` only to an application build approved by the deploying organization’s designated technical, security/privacy, records, accessibility, and legal/professional-responsibility owners. Where required by that organization, include an independent security assessment, hosting-provider review, or external compliance review. The QuIntake project does not grant production approval.
 
 The scripts are deliberately verbose so an operator can understand what is happening, why it is happening, and where to stop for review.
