@@ -13,6 +13,7 @@ This repository is the implementable protocol and production architecture. It is
 - [BUILDING_FOR_ORGANIZATIONS.md](BUILDING_FOR_ORGANIZATIONS.md) explains, in plain language, how an organization builds the complete service.
 - [PRODUCTION_IMPLEMENTATION.md](PRODUCTION_IMPLEMENTATION.md) contains the security, privacy, accessibility, operations, and launch controls required for real client data.
 - [REALTIME_QUEUE.md](REALTIME_QUEUE.md) defines the no-refresh receiver queue and delivery contract.
+- [COORDINATED_INTAKE_ALIGNMENT.md](COORDINATED_INTAKE_ALIGNMENT.md) maps coordinated-intake pain points to QuIntake commitments.
 - [demo/](demo/) is the only demo. It is a teaching artifact and must never receive real client data.
 
 > **Important:** The demo is not a law firm, legal-aid provider, lawyer, legal advice service, eligibility determination, emergency service, or filing system. Do not enter real client information into `demo/`. A production deployment requires the organization’s own approved policies, contracts, security controls, testing, staff, and human escalation paths.
@@ -101,7 +102,8 @@ A referral is not acceptance. “Received” is not “represented.” An automa
 | --- | --- |
 | `BUILDING_FOR_ORGANIZATIONS.md` | Plain-language build path from empty environment to launch |
 | `PRODUCTION_IMPLEMENTATION.md` | Production controls and release checklist |
-| `REALTIME_QUEUE.md` | Authenticated live queue and event contract |\n| `SETUP.md` | Operator instructions for the explained setup scripts |\n| `scripts/` | PowerShell and POSIX production bootstrap scripts |
+| `REALTIME_QUEUE.md` | Authenticated live queue and event contract |
+| `COORDINATED_INTAKE_ALIGNMENT.md` | Coordinated-intake pain-point and governance alignment |\n| `SETUP.md` | Operator instructions for the explained setup scripts |\n| `scripts/` | PowerShell and POSIX production bootstrap scripts |
 | `demo/` | The only demo; fictional data only |
 | `CHARTER.md` | Project scope and normative direction |
 | `LICENSING.md` | Licensing plan and publication caveats |
