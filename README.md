@@ -65,7 +65,22 @@ Start with [BUILDING_FOR_ORGANIZATIONS.md](BUILDING_FOR_ORGANIZATIONS.md). It wa
 
 Then use [PRODUCTION_IMPLEMENTATION.md](PRODUCTION_IMPLEMENTATION.md) as the formal production checklist. Do not treat the demo as a shortcut to production.
 
-## Run the setup bootstrap\n\nUse [SETUP.md](SETUP.md) and the scripts under [scripts/](scripts/) to prepare a deployment workspace. The scripts explain each action, generate private configuration, create the infrastructure layout, and record the human launch gates. They do not enable real client intake automatically.\n\n```powershell\n.\\scripts\\setup-quintake.ps1\n```\n\nOn macOS/Linux:\n\n```bash\nchmod +x scripts/setup-quintake.sh\n./scripts/setup-quintake.sh\n```\n\n## Run the demo only
+## Run the setup bootstrap
+
+Use [SETUP.md](SETUP.md) and the scripts under [scripts/](scripts/) to prepare a deployment workspace. The scripts explain each action, generate private configuration, create the infrastructure layout, and record the human launch gates. They do not enable real client intake automatically.
+
+```powershell
+.\\scripts\\setup-quintake.ps1
+```
+
+On macOS/Linux:
+
+```bash
+chmod +x scripts/setup-quintake.sh
+./scripts/setup-quintake.sh
+```
+
+## Run the demo only
 
 The demo is useful for seeing the applicant-controlled flow and packet shape. It requires no build step, account, API key, or network connection.
 
@@ -103,13 +118,15 @@ A referral is not acceptance. “Received” is not “represented.” An automa
 | `BUILDING_FOR_ORGANIZATIONS.md` | Plain-language build path from empty environment to launch |
 | `PRODUCTION_IMPLEMENTATION.md` | Production controls and release checklist |
 | `REALTIME_QUEUE.md` | Authenticated live queue and event contract |
-| `COORDINATED_INTAKE_ALIGNMENT.md` | Coordinated-intake pain-point and governance alignment |\n| `SETUP.md` | Operator instructions for the explained setup scripts |\n| `scripts/` | PowerShell and POSIX production bootstrap scripts |
+| `COORDINATED_INTAKE_ALIGNMENT.md` | Coordinated-intake pain-point and governance alignment |
+| `SETUP.md` | Operator instructions for the explained setup scripts |
+| `scripts/` | PowerShell and POSIX production bootstrap scripts |
 | `demo/` | The only demo; fictional data only |
 | `CHARTER.md` | Project scope and normative direction |
 | `LICENSING.md` | Licensing plan and publication caveats |
 
 ## Status
 
-The protocol and implementation guidance are pre-release. Compatibility claims must name the exact QuIntake version and implementation profile tested. Production activation requires an organization-specific review and written sign-off.
+The protocol and implementation guidance are pre-release. The current assurance status is `PRE_PRODUCTION_PENDING_EXTERNAL_SIGN_OFF`: the repository does not yet contain the production API, identity layer, encrypted vault, connectors, or independent penetration-test evidence. Compatibility claims must name the exact QuIntake version and implementation profile tested. Production activation requires the defined automated evidence, an independent external penetration test, and organization-specific written sign-off.
 
 Founded by **Victor LaManna**, who built the initial QuIntake proof of concept.
