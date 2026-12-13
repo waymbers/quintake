@@ -8,7 +8,7 @@ function New-Secret([int]$Bytes=32){$raw=New-Object byte[] $Bytes;[System.Securi
 function Ask([string]$Prompt,[string]$Default){if($NonInteractive){return $Default};$answer=Read-Host "$Prompt [$Default]";if([string]::IsNullOrWhiteSpace($answer)){return $Default};return $answer.Trim()}
 
 Explain "Starting a guided production bootstrap."
-Detail "This prepares a deployment workspace; it does not decide legal policy, retention, identity, or launch approval."
+Detail "This prepares a deployment workspace; the deploying organization’s designated technical, security/privacy, records, accessibility, and legal/professional-responsibility owners remain responsible for approval."
 Detail "Real applicant data must not be entered until the production checklist is signed."
 Explain "Checking prerequisites."
 Require-Command "docker" "Install Docker Desktop or Docker Engine with the Compose plugin."
@@ -20,7 +20,7 @@ $orgName=Ask "Organization name" "Example Legal Aid"
 $orgSlug=Ask "Organization slug (lowercase letters, numbers, hyphens)" "example-legal-aid"
 $portalDomain=Ask "Portal hostname" "intake.example.org"
 $adminEmail=Ask "Operations/security contact email" "security@example.org"
-$apiImage=Ask "Reviewed QuIntake server image (blank prepares infrastructure only)" ""
+$apiImage=Ask "Organization-approved QuIntake server image (blank prepares infrastructure only)" ""
 if($orgSlug -notmatch "^[a-z0-9]+([a-z0-9-]*[a-z0-9])?$"){throw "Organization slug must use lowercase letters, numbers, and hyphens."}
 
 Explain "Creating the deployment layout."
@@ -92,7 +92,7 @@ networks:
 '@
 Set-Content -LiteralPath(Join-Path $TargetDirectory "docker-compose.yml") -Value $compose -Encoding UTF8
 Detail "Created isolated Postgres, Redis, and private object storage services."
-Detail "The application container is opt-in; the script will not pull an unapproved image."
+Detail "The application container is opt-in; the script will not pull an image until the deploying organization approves it."
 
 Explain "Writing the human launch manifest."
 $manifest=[ordered]@{organization=$orgName;slug=$orgSlug;portalDomain=$portalDomain;securityContact=$adminEmail;generatedAt=(Get-Date).ToUniversalTime().ToString("o");components=@("organization portal or integration","staff workspace and realtime queue","privacy-safe administrator metrics","server API and database","private encrypted documents","identity MFA roles tenant isolation","consent and referral receipts","organization-owned policies","audit monitoring backups incident response","tested system integrations");launchGates=@("Complete BUILDING_FOR_ORGANIZATIONS.md","Complete PRODUCTION_IMPLEMENTATION.md and REALTIME_QUEUE.md","Review identity MFA and key management","Define retention deletion legal-hold and emergency rules","Test tenant isolation realtime recovery consent revocation documents analytics suppression backup and restore","Complete accessibility privacy security records and professional-responsibility review","Complete a synthetic-data pilot with written sign-off")}
@@ -112,7 +112,7 @@ if((Get-Item $envPath).Length -lt 200){throw "Generated environment file is unex
 Detail "Secrets are in .env.production and excluded by .gitignore."
 Detail "No applicant data was created."
 
-if($ProvisionInfrastructure){Explain "Starting approved infrastructure only.";Detail "This starts Postgres, Redis, and object storage. It does not start an application unless a reviewed API image is supplied.";Push-Location $TargetDirectory;try{docker compose --env-file .env.production up -d postgres redis object-storage}finally{Pop-Location};Detail "Check health with: docker compose ps"}else{Explain "Infrastructure is prepared but not started.";Detail "Re-run with -ProvisionInfrastructure when ready."}
+if($ProvisionInfrastructure){Explain "Starting approved infrastructure only.";Detail "This starts Postgres, Redis, and object storage. It does not start an application unless the deploying organization has approved the API image.";Push-Location $TargetDirectory;try{docker compose --env-file .env.production up -d postgres redis object-storage}finally{Pop-Location};Detail "Check health with: docker compose ps"}else{Explain "Infrastructure is prepared but not started.";Detail "Re-run with -ProvisionInfrastructure when ready."}
 
 @"
 QuIntake deployment prepared for $orgName.
