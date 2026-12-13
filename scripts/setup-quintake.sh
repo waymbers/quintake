@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 TARGET_DIRECTORY="$PWD/quintake-deployment";PROVISION_INFRASTRUCTURE=0;NON_INTERACTIVE=0
 while [[ $# -gt 0 ]];do case "$1" in --target)TARGET_DIRECTORY="$2";shift 2;;--provision-infrastructure)PROVISION_INFRASTRUCTURE=1;shift;;--non-interactive)NON_INTERACTIVE=1;shift;;-h|--help)echo "Usage: ./scripts/setup-quintake.sh [--target DIR] [--provision-infrastructure] [--non-interactive]";exit 0;;*)echo "Unknown option: $1" >&2;exit 1;;esac;done
-explain(){ echo;echo "QuIntake setup :: $1";};detail(){ echo "  $1";};die(){ echo "ERROR: $1" >&2;exit 1;};require_command(){ command -v "$1" >/dev/null 2>&1||die "Missing $1. $2";};ask(){ local prompt="$1" default="$2" answer="";if [[ "$NON_INTERACTIVE" == "1" ]];then echo "$default";return;fi;read -r -p "$prompt [$default] " answer||true;echo "\${answer:-\$default}";};secret(){ openssl rand -base64 "$1"|tr '+/' '-_'|tr -d '=\\n';}
+explain(){ echo;echo "QuIntake setup :: $1";};detail(){ echo "  $1";};die(){ echo "ERROR: $1" >&2;exit 1;};require_command(){ command -v "$1" >/dev/null 2>&1||die "Missing $1. $2";};ask(){ local prompt="$1" default="$2" answer="";if [[ "$NON_INTERACTIVE" == "1" ]];then echo "$default";return;fi;read -r -p "$prompt [$default] " answer||true;echo "${answer:-$default}";};secret(){ openssl rand -base64 "$1"|tr '+/' '-_'|tr -d '=\\n';}
 explain "Starting a guided production bootstrap."
 detail "This prepares a deployment workspace; it does not decide legal policy, retention, identity, or launch approval."
 detail "Real applicant data must not be entered until the production checklist is signed."
