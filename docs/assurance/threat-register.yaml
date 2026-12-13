@@ -1,0 +1,108 @@
+version: "0.1"
+status: "BASELINE_REGISTER_PENDING_IMPLEMENTATION"
+default_residual_risk_decision: "UNAPPROVED_DEFAULT"
+threats:
+  - threat_id: TM-01
+    description: "Applicant submits malicious content or an unsafe document."
+    attack_vector: "XSS, injection, polyglot or malware document, oversized stream, archive bomb"
+    preventive_controls: [input_validation, output_encoding, streaming_limits, magic_byte_check, malware_scan, content_disarm]
+    detective_controls: [security_events, upload_scan_logs, alerting]
+    verification_test_ids: [SEC-TM01-UPLOAD, SEC-TM01-INJECTION]
+    owner_role: "Platform Security Owner"
+    residual_risk_decision: "UNAPPROVED_DEFAULT"
+  - threat_id: TM-02
+    description: "Staff member views another organization's record."
+    attack_vector: "IDOR, broken object authorization, guessed identifier"
+    preventive_controls: [tenant_context, RBAC_ABAC, forced_postgres_rls]
+    detective_controls: [authorization_audit, anomaly_alerts]
+    verification_test_ids: [SEC-TM02-AUTHZ]
+    owner_role: "Technical Owner"
+    residual_risk_decision: "UNAPPROVED_DEFAULT"
+  - threat_id: TM-03
+    description: "Cross-organization data bleeds through data or realtime infrastructure."
+    attack_vector: "Database query, cache, search, job, WebSocket or analytics isolation failure"
+    preventive_controls: [forced_rls, tenant_scoped_jobs, tenant_scoped_channels, analytics_separation]
+    detective_controls: [cross_tenant_canaries, audit_review]
+    verification_test_ids: [SEC-TM03-ISOLATION]
+    owner_role: "Security/Privacy Owner"
+    residual_risk_decision: "UNAPPROVED_DEFAULT"
+  - threat_id: TM-04
+    description: "Staff credentials or session tokens are stolen."
+    attack_vector: "Phishing, credential stuffing, replay, session theft"
+    preventive_controls: [passkeys, MFA, rate_limits, short_sessions, session_revocation]
+    detective_controls: [login_anomaly_detection, impossible_travel_alerts]
+    verification_test_ids: [SEC-TM04-IDENTITY]
+    owner_role: "Security/Privacy Owner"
+    residual_risk_decision: "UNAPPROVED_DEFAULT"
+  - threat_id: TM-05
+    description: "An administrator silently changes policy, privileges, or routing."
+    attack_vector: "Privilege escalation, admin compromise, audit tampering, mass export"
+    preventive_controls: [least_privilege, dual_control, step_up_mfa, append_only_audit]
+    detective_controls: [policy_change_alerts, audit_chain_verification]
+    verification_test_ids: [SEC-TM05-ADMIN]
+    owner_role: "Technical Owner"
+    residual_risk_decision: "UNAPPROVED_DEFAULT"
+  - threat_id: TM-06
+    description: "A referral is intercepted, forged, replayed, or claimed by the wrong recipient."
+    attack_vector: "MITM, webhook spoofing, replay, unauthorized claim"
+    preventive_controls: [tls, signed_webhooks, timestamps, nonces, idempotency, recipient_binding]
+    detective_controls: [signature_failure_alerts, referral_audit]
+    verification_test_ids: [SEC-TM06-REFERRAL]
+    owner_role: "Operational Program Owner"
+    residual_risk_decision: "UNAPPROVED_DEFAULT"
+  - threat_id: TM-07
+    description: "A document or download link is leaked."
+    attack_vector: "Public bucket, long-lived URL, forwarding, browser cache or referrer leak"
+    preventive_controls: [private_storage, envelope_encryption, short_lived_session_bound_downloads, no_store]
+    detective_controls: [download_audit, volume_alerts]
+    verification_test_ids: [SEC-TM07-DOCUMENT]
+    owner_role: "Security/Privacy Owner"
+    residual_risk_decision: "UNAPPROVED_DEFAULT"
+  - threat_id: TM-08
+    description: "Ransomware or destructive activity destroys data or recovery material."
+    attack_vector: "Destructive query, compromised storage credentials, corrupted backup, KMS deletion"
+    preventive_controls: [least_privilege, immutable_backups, key_deletion_controls, restore_isolation]
+    detective_controls: [backup_integrity_checks, destructive_query_alerts]
+    verification_test_ids: [SEC-TM08-RESTORE]
+    owner_role: "Technical Owner"
+    residual_risk_decision: "UNAPPROVED_DEFAULT"
+  - threat_id: TM-09
+    description: "An integration sends data to the wrong destination or violates a recipient boundary."
+    attack_vector: "SSRF, misconfigured endpoint, cross-tenant connector, refused-field transmission"
+    preventive_controls: [destination_allowlist, connector_binding, schema_filtering, ssrf_block, mTLS_or_hmac]
+    detective_controls: [connector_audit, destination_change_alerts, dead_letter_review]
+    verification_test_ids: [SEC-TM09-CONNECTOR]
+    owner_role: "Technical Owner"
+    residual_risk_decision: "UNAPPROVED_DEFAULT"
+  - threat_id: TM-10
+    description: "Eligibility, conflict, capacity, jurisdiction, or routing rules change without authorization."
+    attack_vector: "Unauthorized policy edit, stale version, bypassed approval"
+    preventive_controls: [versioned_policy, dual_control, approval_hash, effective_date]
+    detective_controls: [policy_diff_alerts, periodic_policy_review]
+    verification_test_ids: [SEC-TM10-POLICY]
+    owner_role: "Legal/Professional-Responsibility Owner"
+    residual_risk_decision: "UNAPPROVED_DEFAULT"
+  - threat_id: TM-11
+    description: "An insider exports excessive information."
+    attack_vector: "Bulk scraping, mass download, unrestricted CSV or PDF export"
+    preventive_controls: [export_budgets, step_up_mfa, minimum_necessary_fields, watermarking]
+    detective_controls: [volume_alerts, export_review_queue]
+    verification_test_ids: [SEC-TM11-EXPORT]
+    owner_role: "Security/Privacy Owner"
+    residual_risk_decision: "UNAPPROVED_DEFAULT"
+  - threat_id: TM-12
+    description: "An attacker exhausts intake, upload, rule-engine, or realtime resources."
+    attack_vector: "Flooding, oversized uploads, ReDoS, WebSocket connection flood"
+    preventive_controls: [rate_limits, quotas, bounded_rules, upload_caps, connection_limits]
+    detective_controls: [resource_alerts, queue_lag_alerts, abuse_events]
+    verification_test_ids: [SEC-TM12-ABUSE]
+    owner_role: "Technical Owner"
+    residual_risk_decision: "UNAPPROVED_DEFAULT"
+  - threat_id: TM-13
+    description: "Analytics, logs, traces, or errors disclose or enable re-identification."
+    attack_vector: "PII telemetry, small cohorts, identifier joins, verbose errors"
+    preventive_controls: [redaction, cohort_suppression, aggregation, identifier_separation]
+    detective_controls: [telemetry_scans, analytics_query_review, privacy_audit]
+    verification_test_ids: [SEC-TM13-PRIVACY]
+    owner_role: "Security/Privacy Owner"
+    residual_risk_decision: "UNAPPROVED_DEFAULT"
