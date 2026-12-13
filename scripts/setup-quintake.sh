@@ -4,12 +4,12 @@ TARGET_DIRECTORY="$PWD/quintake-deployment";PROVISION_INFRASTRUCTURE=0;NON_INTER
 while [[ $# -gt 0 ]];do case "$1" in --target)TARGET_DIRECTORY="$2";shift 2;;--provision-infrastructure)PROVISION_INFRASTRUCTURE=1;shift;;--non-interactive)NON_INTERACTIVE=1;shift;;-h|--help)echo "Usage: ./scripts/setup-quintake.sh [--target DIR] [--provision-infrastructure] [--non-interactive]";exit 0;;*)echo "Unknown option: $1" >&2;exit 1;;esac;done
 explain(){ echo;echo "QuIntake setup :: $1";};detail(){ echo "  $1";};die(){ echo "ERROR: $1" >&2;exit 1;};require_command(){ command -v "$1" >/dev/null 2>&1||die "Missing $1. $2";};ask(){ local prompt="$1" default="$2" answer="";if [[ "$NON_INTERACTIVE" == "1" ]];then echo "$default";return;fi;read -r -p "$prompt [$default] " answer||true;echo "${answer:-$default}";};secret(){ openssl rand -base64 "$1"|tr '+/' '-_'|tr -d '=\\n';}
 explain "Starting a guided production bootstrap."
-detail "This prepares a deployment workspace; it does not decide legal policy, retention, identity, or launch approval."
+detail "This prepares a deployment workspace; the deploying organization’s designated technical, security/privacy, records, accessibility, and legal/professional-responsibility owners remain responsible for approval."
 detail "Real applicant data must not be entered until the production checklist is signed."
 explain "Checking prerequisites."
 require_command docker "Install Docker Engine/Desktop with the Compose plugin.";require_command openssl "Install OpenSSL.";docker compose version >/dev/null;detail "Docker Compose and OpenSSL are available."
 explain "Collecting organization configuration."
-ORG_NAME="$(ask "Organization name" "Example Legal Aid")";ORG_SLUG="$(ask "Organization slug (lowercase letters, numbers, hyphens)" "example-legal-aid")";PORTAL_DOMAIN="$(ask "Portal hostname" "intake.example.org")";SECURITY_CONTACT="$(ask "Operations/security contact email" "security@example.org")";API_IMAGE="$(ask "Reviewed QuIntake server image (blank prepares infrastructure only)" "")";[[ "$ORG_SLUG" =~ ^[a-z0-9]+([a-z0-9-]*[a-z0-9])?$ ]]||die "Organization slug must use lowercase letters, numbers, and hyphens."
+ORG_NAME="$(ask "Organization name" "Example Legal Aid")";ORG_SLUG="$(ask "Organization slug (lowercase letters, numbers, hyphens)" "example-legal-aid")";PORTAL_DOMAIN="$(ask "Portal hostname" "intake.example.org")";SECURITY_CONTACT="$(ask "Operations/security contact email" "security@example.org")";API_IMAGE="$(ask "Organization-approved QuIntake server image (blank prepares infrastructure only)" "")";[[ "$ORG_SLUG" =~ ^[a-z0-9]+([a-z0-9-]*[a-z0-9])?$ ]]||die "Organization slug must use lowercase letters, numbers, and hyphens."
 explain "Creating the deployment layout.";mkdir -p "$TARGET_DIRECTORY"/{config,secrets,exports,backups,logs,documents-quarantine};detail "Created configuration, secret, export, backup, log, and document quarantine directories."
 ENV_PATH="$TARGET_DIRECTORY/.env.production";[[ ! -e "$ENV_PATH" ]]||die "$ENV_PATH already exists; refusing to overwrite it."
 explain "Generating private configuration and random secrets."
@@ -90,7 +90,7 @@ networks:
     driver: bridge
 COMPOSE
 detail "Created isolated Postgres, Redis, and private object storage services."
-detail "The application container is opt-in; the script will not pull an unapproved image."
+detail "The application container is opt-in; the script will not pull an image until the deploying organization approves it."
 explain "Writing the human launch manifest."
 cat > "$TARGET_DIRECTORY/config/deployment-manifest.json" <<MANIFEST
 {"organization":"$ORG_NAME","slug":"$ORG_SLUG","portalDomain":"$PORTAL_DOMAIN","securityContact":"$SECURITY_CONTACT","generatedAt":"$(date -u +%Y-%m-%dT%H:%M:%SZ)","components":["organization portal or integration","staff workspace and realtime queue","privacy-safe administrator metrics","server API and database","private encrypted documents","identity MFA roles tenant isolation","consent and referral receipts","organization-owned policies","audit monitoring backups incident response","tested system integrations"],"launchGates":["Complete BUILDING_FOR_ORGANIZATIONS.md","Complete PRODUCTION_IMPLEMENTATION.md and REALTIME_QUEUE.md","Review identity MFA and key management","Define retention deletion legal-hold and emergency rules","Test tenant isolation realtime recovery consent revocation documents analytics suppression backup and restore","Complete accessibility privacy security records and professional-responsibility review","Complete a synthetic-data pilot with written sign-off"]}
@@ -105,7 +105,7 @@ backups/
 documents-quarantine/
 IGNORE
 explain "Checking that secrets are protected.";[[ $(wc -c < "$ENV_PATH") -ge 200 ]]||die "Generated environment file is unexpectedly small.";detail "Secrets are in .env.production and excluded by .gitignore.";detail "No applicant data was created."
-if [[ "$PROVISION_INFRASTRUCTURE" == "1" ]];then explain "Starting approved infrastructure only.";detail "This starts Postgres, Redis, and object storage. It does not start an application unless a reviewed API image is supplied.";(cd "$TARGET_DIRECTORY"&&docker compose --env-file .env.production up -d postgres redis object-storage);detail "Check health with: docker compose ps";else explain "Infrastructure is prepared but not started.";detail "Re-run with --provision-infrastructure when ready.";fi
+if [[ "$PROVISION_INFRASTRUCTURE" == "1" ]];then explain "Starting approved infrastructure only.";detail "This starts Postgres, Redis, and object storage. It does not start an application unless the deploying organization has approved the API image.";(cd "$TARGET_DIRECTORY"&&docker compose --env-file .env.production up -d postgres redis object-storage);detail "Check health with: docker compose ps";else explain "Infrastructure is prepared but not started.";detail "Re-run with --provision-infrastructure when ready.";fi
 cat > "$TARGET_DIRECTORY/NEXT-STEPS.txt" <<NEXT
 QuIntake deployment prepared for $ORG_NAME.
 1. Read BUILDING_FOR_ORGANIZATIONS.md.
