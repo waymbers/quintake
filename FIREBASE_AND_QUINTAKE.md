@@ -1,5 +1,7 @@
 # Firebase and QuIntake: the actual comparison
 
+> This document compares QuIntake’s coordination model with Firebase-based coordinated intake. It is not a recommendation to replace Firebase with PostgreSQL or any other database.
+
 ## The short answer
 
 Firebase is a technology platform. QuIntake is a coordination protocol and operating model.
@@ -169,13 +171,13 @@ Use this sequence:
 7. Add a separate de-identified reporting projection.
 8. Pilot with synthetic data and one or two partner organizations.
 9. Measure delivery failures, callback completion, duplicate demand, time to acknowledgment, and unmet need.
-10. Let each organization decide whether to remain on Firebase, migrate to PostgreSQL, self-host, or use a hosted QuIntake service.
+10. Let each organization decide whether to keep its current Firebase implementation, use another existing system, self-host, or use a hosted QuIntake service.
 
 ## Verdict
 
 Firebase is probably the fastest way for a current legal-aid group to operate its intake application.
 
-QuIntake is the stronger answer to the network problem because it defines what Firebase does not:
+QuIntake is the stronger answer to the network problem because it defines what an implementation platform—including Firebase—does not:
 
 - how independent organizations coordinate;
 - how applicants control reuse;
